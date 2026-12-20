@@ -1,0 +1,25 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with the official Buildozer image
+        run: |
+          mkdir -p "$HOME/.buildozer"
+          sudo chmod -R 777 "$GITHUB_WORKSPACE" "$HOME/.buildozer"
+          docker run --rm \
+            -v "$HOME/.buildozer":/home/user/.buildozer \
+            -v "$GITHUB_WORKSPACE":/home/user/hostcwd \
+            ghcr.io/kivy/buildozer android debug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trafficlight-apk
+          path: bin/*.apk
