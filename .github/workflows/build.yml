@@ -15,8 +15,8 @@ jobs:
           mkdir -p "$HOME/.buildozer"
           sudo chmod -R 777 "$GITHUB_WORKSPACE" "$HOME/.buildozer"
           docker run --rm \
-            --user user \
             -e HOME=/home/user \
+            -e BUILDOZER_WARN_ON_ROOT=0 \
             --entrypoint bash \
             -v "$HOME/.buildozer":/home/user/.buildozer \
             -v "$GITHUB_WORKSPACE":/home/user/hostcwd \
